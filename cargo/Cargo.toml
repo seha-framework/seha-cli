@@ -1,0 +1,19 @@
+[package]
+name = "seha"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT OR Apache-2.0"
+description = "The seha command of the SEHA framework: creates and checks SEHA projects"
+repository = "https://github.com/seha-framework/seha-cli"
+readme = "README.md"
+
+[[bin]]
+name = "seha"
+path = "src/main.rs"
+
+[dependencies]
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
