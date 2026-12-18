@@ -21,8 +21,8 @@ import (
 	"github.com/seha-framework/seha-cli/internal/scaffold"
 )
 
-// version is set at build time: -ldflags "-X main.version=v0.1.0".
-var version = "0.1.0-dev"
+// version is set at build time: -ldflags "-X main.version=0.1.1".
+var version = "0.1.1-dev"
 
 // devCore is the local core linked when --core-local is not given. Empty in
 // releases; set in development builds: -ldflags "-X main.devCore=/abs/cores/go".

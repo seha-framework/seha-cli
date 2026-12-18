@@ -16,7 +16,7 @@ path = "app/lode.rs"
 {{- if .CoreRust}}
 seha-core = { path = {{.CoreRust}} }
 {{- else}}
-seha-core = { git = "https://github.com/seha-framework/seha-core-rust" }
+seha-core = "0.1"
 {{- end}}
 
 # Password hashing stays usable in debug builds.

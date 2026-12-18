@@ -5,27 +5,27 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode};
 use std::{env, fs};
 
-const VERSION: &str = "0.1.0";
+const VERSION: &str = "0.1.1";
 const SUMS: &[(&str, &str)] = &[
     (
         "seha-darwin-amd64",
-        "0d8e761d1eefc08d54c9566a146c95027d85a910bff67f5eca57e295d873bf39",
+        "9650d502ec5fd3e5b2b21fddaa4b0d589611b2a9674ec1f99bc12bff2d391567",
     ),
     (
         "seha-darwin-arm64",
-        "82159f9b6c1c2b237bede4e18f4e57bb408e9a905541e96569600255444868a2",
+        "fbd63d07a967ee912b641c2b7db5335d1bf3bd19954c5cebdf3ba5ecea6702a4",
     ),
     (
         "seha-linux-amd64",
-        "e9caf939c0e338711d3e8a7b2e3b1965e73c297d9e0f13d36daf72df194caa98",
+        "36351ce9d79af0d8df032370035dccc995bc82f4706337418b4179486c6b575d",
     ),
     (
         "seha-linux-arm64",
-        "eabee91afc8b2ffb99a5a555bf9eb2cfd32677c27d389856548dbc046be0c8f4",
+        "65718c75d61ffc81f2d25be982761196ffc70ff2e46fe89c6e997a25a07f5f30",
     ),
     (
         "seha-windows-amd64.exe",
-        "43006ba79b0dadc12bd0930412ef038d89f7a8ee3dddda0b0b4282d9f5ec589f",
+        "c7ce5e6692fdd1f8d4569f55a621890d3a83788601805d9482ea1897507bc1f6",
     ),
 ];
 
