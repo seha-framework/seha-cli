@@ -1,0 +1,17 @@
+{
+    "name": "{{.Name}}/api",
+    "description": "{{.Name}} — SEHA project (PHP)",
+    "type": "project",
+    "require": {
+        "php": ">=8.3",
+        "ext-pdo_{{if .SQLite}}sqlite{{else}}pgsql{{end}}": "*",
+        "seha/core": "^0.1"
+    },
+    "autoload": {
+        "classmap": ["app/models/"]
+    },
+    "config": {
+        "vendor-dir": "vendor",
+        "sort-packages": true
+    }
+}

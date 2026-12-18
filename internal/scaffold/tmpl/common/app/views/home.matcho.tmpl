@@ -1,0 +1,91 @@
+{{- $fr := eq .Locale "fr" -}}
+{{- $core := "Go" }}{{ if eq .Lang "php" }}{{ $core = "PHP" }}{{ else if eq .Lang "python" }}{{ $core = "Python" }}{{ else if eq .Lang "rust" }}{{ $core = "Rust" }}{{ end -}}
+<use layout="welcome">
+<fill zone="title">{ title }</fill>
+<div class="halo" aria-hidden="true"><i></i><i></i></div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="mark" href="/"><img class="lg-l" src="/assets/seha-logo.svg" alt="SEHA" width="93" height="26"><img class="lg-d" src="/assets/seha-logo-dark.svg" alt="SEHA" width="93" height="26"><span>{ title }</span></a>
+    <nav class="links">
+      <a href="#start">{{ if $fr }}Démarrer{{ else }}Get started{{ end }}</a>
+      <a href="#project">{{ if $fr }}Le projet{{ else }}The project{{ end }}</a>
+      <a href="#ready">{{ if $fr }}En place{{ else }}Built in{{ end }}</a>
+    </nav>
+    <span class="tag">{{ $core }} · matcho</span>
+  </div>
+</header>
+<main class="home">
+  <section class="wrap hero">
+    <div class="intro">
+      <p class="pill"><i></i>{{ if $fr }}Le projet fonctionne{{ else }}The project is running{{ end }}</p>
+      <h1>{ title }</h1>
+      <p class="lead">{{ if $fr }}Votre application SEHA répond. Cette page est <code>app/views/home.matcho</code> : modifiez-la ou remplacez-la par la vôtre.{{ else }}Your SEHA application answers. This page is <code>app/views/home.matcho</code>: edit it or replace it with your own.{{ end }}</p>
+      <div class="actions">
+        <a class="btn" href="#start">{{ if $fr }}Démarrer{{ else }}Get started{{ end }}</a>
+        <a class="btn ghost" href="/v1/health">{{ if $fr }}Tester l'API{{ else }}Try the API{{ end }} <code>/v1/health</code></a>
+      </div>
+    </div>
+    <div class="term" aria-label="{{ if $fr }}Exemple de commandes{{ else }}Sample commands{{ end }}">
+      <div class="term-bar"><i></i><i></i><i></i><span>{ title }</span></div>
+      <pre><code><span class="c"># {{ if $fr }}un modèle, sa table et son API{{ else }}a model, its table and its API{{ end }}</span>
+<span class="p">$</span> ./lode cut model note --field title:string:120:required
+<span class="p">$</span> ./lode cut controller notes --model note --page
+<span class="p">$</span> ./lode strata:lay
+<span class="p">$</span> ./lode run
+<span class="ok">{{ if $fr }}prêt{{ else }}ready{{ end }}</span>  http://127.0.0.1:8080/notes</code></pre>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="start">
+    <p class="kicker">{{ if $fr }}Démarrer{{ else }}Get started{{ end }}</p>
+    <h2>{{ if $fr }}Trois commandes pour une première ressource{{ else }}Three commands for a first resource{{ end }}</h2>
+    <div class="steps">
+      <article class="card">
+        <b class="n">01</b>
+        <h3>{{ if $fr }}Décrire la donnée{{ else }}Describe the data{{ end }}</h3>
+        <p>{{ if $fr }}Le modèle fixe les champs, leurs types et leurs limites. Le contrat et le code suivent.{{ else }}The model sets the fields, their types and their limits. The contract and the code follow.{{ end }}</p>
+        <code class="cmd">./lode cut model note --field title:string:120</code>
+      </article>
+      <article class="card">
+        <b class="n">02</b>
+        <h3>{{ if $fr }}Créer la table{{ else }}Create the table{{ end }}</h3>
+        <p>{{ if $fr }}Chaque strate est une migration datée, posée dans l'ordre et notée dans la base.{{ else }}Each stratum is a dated migration, laid in order and recorded in the database.{{ end }}</p>
+        <code class="cmd">./lode strata:lay</code>
+      </article>
+      <article class="card">
+        <b class="n">03</b>
+        <h3>{{ if $fr }}Ouvrir les routes{{ else }}Open the routes{{ end }}</h3>
+        <p>{{ if $fr }}Le contrôleur ajoute l'API et, avec <code>--page</code>, les pages qui l'affichent.{{ else }}The controller adds the API and, with <code>--page</code>, the pages that show it.{{ end }}</p>
+        <code class="cmd">./lode cut controller notes --model note --page</code>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="project">
+    <p class="kicker">{{ if $fr }}Le projet{{ else }}The project{{ end }}</p>
+    <h2>{{ if $fr }}Où se trouve chaque chose{{ else }}Where everything lives{{ end }}</h2>
+    <div class="tree">
+      <div class="node"><code>contract/</code><span>{{ if $fr }}Routes, modèles et schémas : ce que l'application accepte et renvoie.{{ else }}Routes, models and schemas: what the application accepts and returns.{{ end }}</span></div>
+      <div class="node"><code>app/handlers/</code><span>{{ if $fr }}Le code de chaque route, écrit en {{ $core }}.{{ else }}The code of each route, written in {{ $core }}.{{ end }}</span></div>
+      <div class="node"><code>app/views/</code><span>{{ if $fr }}Les pages matcho et leurs gabarits.{{ else }}The matcho pages and their layouts.{{ end }}</span></div>
+      <div class="node"><code>data/strata/</code><span>{{ if $fr }}Les migrations, dans l'ordre où elles sont posées.{{ else }}The migrations, in the order they are laid.{{ end }}</span></div>
+      <div class="node"><code>config/</code><span>{{ if $fr }}Réglages par environnement : base, sécurité, journal.{{ else }}Settings per environment: database, security, log.{{ end }}</span></div>
+      <div class="node"><code>public/</code><span>{{ if $fr }}Feuilles de style et fichiers servis sous <code>/assets/</code>.{{ else }}Style sheets and files served under <code>/assets/</code>.{{ end }}</span></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="ready">
+    <p class="kicker">{{ if $fr }}En place{{ else }}Built in{{ end }}</p>
+    <h2>{{ if $fr }}Déjà actif dans ce projet{{ else }}Already active in this project{{ end }}</h2>
+    <div class="ready">
+      <div><b>{{ if $fr }}Contrat vérifié{{ else }}Checked contract{{ end }}</b><span>{{ if $fr }}Une route, un schéma ou une configuration invalide empêche le démarrage.{{ else }}An invalid route, schema or setting stops the start.{{ end }}</span></div>
+      <div><b>{{ if $fr }}Entrées validées{{ else }}Validated input{{ end }}</b><span>{{ if $fr }}Chaque requête est comparée à son schéma avant votre code.{{ else }}Every request is matched against its schema before your code.{{ end }}</span></div>
+      <div><b>{{ if $fr }}Formulaires protégés{{ else }}Protected forms{{ end }}</b><span>{{ if $fr }}Jeton anti-CSRF et en-têtes de sécurité sur chaque page.{{ else }}Anti-CSRF token and security headers on every page.{{ end }}</span></div>
+      <div><b>{{ if $fr }}Comptes{{ else }}Accounts{{ end }}</b><span>{{ if $fr }}Mots de passe hachés, sessions et limites de débit.{{ else }}Hashed passwords, sessions and rate limits.{{ end }}</span></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap foot">
+  <span>SEHA · spec {{ .SpecVersion }} · {{ if $fr }}noyau{{ else }}core{{ end }} {{ $core }}</span>
+  <span><code>./lode help</code></span>
+</footer>

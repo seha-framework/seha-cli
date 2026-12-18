@@ -1,0 +1,93 @@
+// Application entry point. Start it with ./lode run.
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/seha-framework/seha-core-go/auth"
+{{- if not .Document}}
+	"github.com/seha-framework/seha-core-go/auth/sqlstore"
+	"github.com/seha-framework/seha-core-go/data"
+	"github.com/seha-framework/seha-core-go/haul"
+{{- end}}
+	"github.com/seha-framework/seha-core-go/kernel"
+	"github.com/seha-framework/seha-core-go/mvc"
+
+	"{{.Module}}/app/controllers"
+	"{{.Module}}/app/handlers"
+{{- if not .Document}}
+	"{{.Module}}/app/jobs"
+{{- end}}
+)
+
+func main() {
+	k, err := kernel.Boot(kernel.Options{})
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "start refused:\n%v\n", err)
+		os.Exit(1)
+	}
+	handlers.Register(k)
+
+{{- if .Document}}
+	// Document databases are not supported by this core yet: in-memory stores.
+	opts := auth.Options{Root: ".", Accounts: auth.NewMemoryAccounts()}
+{{- else}}
+	db, err := data.Open(".", k.Config().Database)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "start refused:\n%v\n", err)
+		os.Exit(1)
+	}
+	defer db.Close()
+	queue, err := haul.Open(".", db)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "start refused:\n%v\n", err)
+		os.Exit(1)
+	}
+	jobs.Queue = queue
+	if haul.WorkerMode() {
+		// Started by ./lode haul: run the jobs of contract/jobs.toml, no HTTP.
+		w := queue.Worker()
+		if err := jobs.Register(w); err != nil {
+			fmt.Fprintf(os.Stderr, "start refused:\n%v\n", err)
+			os.Exit(1)
+		}
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		err := w.Serve(ctx)
+		stop()
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+	stores := sqlstore.New(db)
+	opts := auth.Options{Root: ".", Accounts: stores.Accounts, Revocations: stores.Revocations, Refresh: stores.Refresh, Pages: stores.Pages}
+{{- end}}
+	sessions, err := auth.New(k.Config(), opts)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "start refused:\n%v\n", err)
+		os.Exit(1)
+	}
+	sessions.Register(k)
+{{- if .Document}}
+	err = mvc.Mount(k, mvc.Options{CursorKey: sessions.CursorKey()}, controllers.All())
+{{- else}}
+	err = mvc.Mount(k, mvc.Options{DB: db, CursorKey: sessions.CursorKey()}, controllers.All())
+{{- end}}
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "start refused:\n%v\n", err)
+		os.Exit(1)
+	}
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	err = k.Serve(ctx)
+	stop()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "%v\n", err)
+		os.Exit(1)
+	}
+}

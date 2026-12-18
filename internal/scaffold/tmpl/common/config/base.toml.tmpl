@@ -1,0 +1,55 @@
+# Shared configuration. Files in config/env/*.toml override it.
+# Strict profile: every relaxed value must be justified.
+
+[server]
+host           = "127.0.0.1"
+port           = 8080
+body_limit     = "1MiB"
+json_max_depth = 32
+read_timeout   = "10s"
+write_timeout  = "15s"
+
+[cors]
+origins = []            # exact origins only; "*" is refused at start-up
+
+[security]
+trusted_proxies = []    # CIDR; empty = X-Forwarded-For ignored
+hsts            = true
+hsts_preload    = false
+
+[tokens]
+format               = "paseto.v4.public"
+issuer               = "{{.Name}}"
+audience             = "{{.Name}}"
+key_dir              = "var/keys"         # 0700; in prod: a mounted secret volume
+access_ttl           = "10m"
+refresh_ttl_sliding  = "14d"
+refresh_ttl_absolute = "90d"
+clock_skew           = "30s"
+
+[password]
+algorithm   = "argon2id"
+memory_kib  = 65536
+iterations  = 3
+parallelism = 1
+min_length  = 12
+max_length  = 128
+
+[rate]
+global        = "300/min/ip"
+auth          = "5/min/ip"
+auth_account  = "10/h/account"
+authenticated = "600/min/user"
+
+[database]
+driver            = "{{.Driver}}"
+url_env           = "SEHA_DB_URL"
+statement_timeout = "5s"
+pool_min          = 2
+pool_max          = 20
+pool_idle         = "5m"
+pool_lifetime     = "30m"
+
+[log]
+format = "json"
+level  = "info"

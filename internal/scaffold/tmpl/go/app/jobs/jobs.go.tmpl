@@ -1,0 +1,25 @@
+// Package jobs runs the background jobs declared in contract/jobs.toml.
+package jobs
+
+import (
+	"github.com/seha-framework/seha-core-go/haul"
+)
+
+// Queue sends jobs, from handlers and controllers:
+//
+//	jobs.Queue.Send(ctx, "mail.welcome", map[string]any{"to": email})
+var Queue *haul.Queue
+
+// Register gives each declared job its handler. ./lode haul refuses to start
+// while a job has none.
+//
+//	w.Handle("mail.welcome", func(ctx context.Context, input json.RawMessage) error {
+//		var in struct{ To string `json:"to"` }
+//		if err := json.Unmarshal(input, &in); err != nil {
+//			return err
+//		}
+//		return sendWelcome(ctx, in.To)
+//	})
+func Register(w *haul.Worker) error {
+	return nil
+}

@@ -1,0 +1,108 @@
+# First stratum: user accounts.
+id          = "{{.StrataID}}"
+description = "Comptes et sessions"
+reversible  = true
+{{if .Document}}
+[[op]]
+create_collection = "accounts"
+indexes = [
+  { keys = ["email"], unique = true },
+]
+validator = { required = ["_id", "email", "password_hash", "created_at"] }
+{{else}}
+[[op]]
+create_table = "accounts"
+columns = [
+  { name = "id",            type = "uuid",      primary = true },
+  { name = "email",         type = "string",    length = 254, unique = true },
+  { name = "password_hash", type = "string",    length = 255, secret = true },
+  { name = "scopes",        type = "string",    length = 2000, default = "" },
+  { name = "disabled",      type = "boolean",   default = false },
+  { name = "created_at",    type = "timestamp", default = "now" },
+  { name = "updated_at",    type = "timestamp", default = "now" },
+]
+
+[[op]]
+create_table = "seha_refresh"
+columns = [
+  { name = "hash",              type = "string",    length = 64, primary = true, secret = true },
+  { name = "family",            type = "string",    length = 64 },
+  { name = "subject",           type = "string",    length = 255 },
+  { name = "transport",         type = "string",    length = 8 },
+  { name = "expires_at",        type = "timestamp" },
+  { name = "family_expires_at", type = "timestamp" },
+  { name = "used",              type = "boolean",   default = false },
+  { name = "revoked",           type = "boolean",   default = false },
+]
+
+[[op]]
+create_index = "seha_refresh_family_idx"
+table = "seha_refresh"
+keys = ["family"]
+
+[[op]]
+create_index = "seha_refresh_subject_idx"
+table = "seha_refresh"
+keys = ["subject"]
+
+[[op]]
+create_table = "seha_revoked_tokens"
+columns = [
+  { name = "jti",   type = "string",    length = 64, primary = true },
+  { name = "until", type = "timestamp" },
+]
+
+[[op]]
+create_table = "seha_revoked_subjects"
+columns = [
+  { name = "subject",        type = "string",    length = 255, primary = true },
+  { name = "revoked_before", type = "timestamp" },
+]
+
+[[op]]
+create_table = "seha_page_sessions"
+columns = [
+  { name = "hash",                type = "string",    length = 64, primary = true, secret = true },
+  { name = "subject",             type = "string",    length = 255 },
+  { name = "expires_at",          type = "timestamp" },
+  { name = "absolute_expires_at", type = "timestamp" },
+]
+
+[[op]]
+create_index = "seha_page_sessions_subject_idx"
+table = "seha_page_sessions"
+keys = ["subject"]
+
+# Background jobs (./lode haul) and scheduled tasks (./lode shift).
+[[op]]
+create_table = "seha_haul"
+columns = [
+  { name = "id",           type = "uuid",      primary = true },
+  { name = "queue",        type = "string",    length = 64 },
+  { name = "job",          type = "string",    length = 200 },
+  { name = "input",        type = "text" },
+  { name = "attempts",     type = "integer",   default = 0 },
+  { name = "max_attempts", type = "integer" },
+  { name = "status",       type = "string",    length = 16 },
+  { name = "run_at",       type = "timestamp" },
+  { name = "locked_by",    type = "string",    length = 64, nullable = true },
+  { name = "locked_until", type = "timestamp", nullable = true },
+  { name = "last_error",   type = "text",      nullable = true },
+  { name = "created_at",   type = "timestamp" },
+  { name = "updated_at",   type = "timestamp" },
+]
+
+[[op]]
+create_index = "seha_haul_ready_idx"
+table = "seha_haul"
+keys = ["status", "queue", "run_at"]
+
+[[op]]
+create_table = "seha_shift"
+columns = [
+  { name = "id",     type = "string",    length = 255, primary = true },
+  { name = "shift",  type = "string",    length = 200 },
+  { name = "slot",   type = "timestamp" },
+  { name = "ran_at", type = "timestamp" },
+]
+{{end}}

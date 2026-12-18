@@ -1,0 +1,16 @@
+[package]
+name = "{{.Name}}-app"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[[bin]]
+name = "unit"
+path = "main.rs"
+
+[dependencies]
+{{- if .CoreRust}}
+seha-core = { path = {{.CoreRust}} }
+{{- else}}
+seha-core = { git = "https://github.com/seha-framework/seha-core-rust" }
+{{- end}}

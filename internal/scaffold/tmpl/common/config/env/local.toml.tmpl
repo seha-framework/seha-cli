@@ -1,0 +1,19 @@
+[server]
+debug = true
+
+[cors]
+origins = [{{range $i, $o := .DevOrigins}}{{if $i}}, {{end}}"{{$o}}"{{end}}]
+
+[security]
+hsts = false            # plain HTTP in local only
+{{if .SQLite}}
+[database]
+url = "sqlite:var/data/{{.Name}}.sqlite"
+{{end}}{{if .MySQL}}
+[database]
+# Local MySQL or MariaDB (XAMPP, MAMP, Laragon, Homebrew, Docker).
+# The database is created by `./lode db:create` if it does not exist.
+url = "mysql://root@127.0.0.1:3306/{{.DBName}}"
+{{end}}
+[log]
+level = "debug"

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "auth.register.in",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["email", "password"],
+  "properties": {
+    "email":    { "type": "string", "format": "email", "maxLength": 254 },
+    "password": { "type": "string", "minLength": 1, "maxLength": 512, "x-seha-secret": true }
+  }
+}

@@ -1,0 +1,14 @@
+[server]
+debug = false
+
+[security]
+hsts = false
+
+[password]
+# Lighter parameters for fast tests. Forbidden outside SEHA_ENV=test (lode assay).
+memory_kib = 8192
+iterations = 1
+{{if .SQLite}}
+[database]
+url = "sqlite::memory:"
+{{end}}

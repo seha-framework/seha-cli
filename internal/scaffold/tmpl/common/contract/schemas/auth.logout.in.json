@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "auth.logout.in",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "refresh_token": { "type": "string", "maxLength": 64, "x-seha-secret": true, "description": "absent si transport cookie" }
+  }
+}

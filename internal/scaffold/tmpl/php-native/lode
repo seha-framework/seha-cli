@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local SEHA CLI for this PHP project.
+set -eu
+cd -- "$(dirname -- "$0")"
+exec php vendor/seha/core/bin/lode.php "$@"

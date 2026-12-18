@@ -1,0 +1,29 @@
+# Project manifest, read by `seha` and `lode`.
+
+[project]
+name = "{{.Name}}"
+spec = "{{.SpecVersion}}"
+lang = "{{.Lang}}"
+# Language of the messages of seha, lode and the API: "en" or "fr".
+locale = "{{.Locale}}"
+
+[ui]
+kind = "{{.UI}}"
+
+[database]
+driver = "{{.Driver}}"
+
+[security]
+profile = "strict"
+{{- if .Unit}}
+
+# The Go gateway applies security; unit "app" serves the business code in {{.Lang}}.
+[[unit]]
+name    = "gateway"
+lang    = "go"
+gateway = true
+
+[[unit]]
+name = "app"
+lang = "{{.Lang}}"
+{{- end}}

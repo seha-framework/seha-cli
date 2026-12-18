@@ -1,0 +1,9 @@
+[server]
+host  = "0.0.0.0"
+debug = false
+
+[cors]
+origins = []            # to fill in: exact production origins
+
+[log]
+level = "info"

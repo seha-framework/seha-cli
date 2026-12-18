@@ -1,0 +1,7 @@
+
+[[shift]]
+name  = "notes.tick"
+every = "* * * * *"
+zone  = "Europe/Paris"
+job   = "notes.write"
+input = { text = "tick" }

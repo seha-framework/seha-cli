@@ -1,0 +1,5 @@
+
+[[job]]
+name    = "notes.write"
+input   = "jobs/note.json"
+timeout = "10s"

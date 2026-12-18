@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local SEHA CLI launcher. Runs the `lode` tool declared in go.mod.
+set -eu
+cd -- "$(dirname -- "$0")"
+exec go tool lode "$@"

@@ -1,0 +1,12 @@
+// Package controllers holds the actions of the resources declared in
+// contract/routes.toml, one file per resource (./lode cut controller).
+package controllers
+
+import "github.com/seha-framework/seha-core-go/mvc"
+
+var all = map[string]mvc.Controller{}
+
+func register(resource string, c mvc.Controller) { all[resource] = c }
+
+// All returns the controllers by resource name.
+func All() map[string]mvc.Controller { return all }

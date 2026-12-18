@@ -1,0 +1,8 @@
+# Scheduled tasks, run by ./lode shift: each slot sends a job of jobs.toml.
+#
+# [[shift]]
+# name  = "reports.daily"
+# every = "0 6 * * 1-5"       # minute hour day month weekday
+# zone  = "Europe/Paris"
+# job   = "reports.build"
+# input = { kind = "daily" }

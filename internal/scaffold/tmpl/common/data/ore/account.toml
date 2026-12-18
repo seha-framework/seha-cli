@@ -1,0 +1,10 @@
+# Factory of the "account" model. Fixed seed: ./lode deposit --seed 42
+model = "account"
+table = "accounts"
+
+[fields]
+id            = "uuid7()"
+email         = "email()"
+password_hash = "argon2id(random(24))"
+created_at    = "date_between(-365d, now)"
+updated_at    = "same(created_at)"

@@ -1,0 +1,38 @@
+//! Route handlers, registered by route id.
+
+use seha_core::Value;
+use seha_core::gateway::{Call, Fail, Kernel};
+
+pub fn register(k: &mut Kernel) {
+    k.handle("system.health", health);
+    k.handle("app.whoami", whoami);
+{{- if .Matcho}}
+    k.handle("home.show", home);
+{{- end}}
+}
+
+/// GET /v1/health
+fn health(_: &mut Call) -> Result<Value, Fail> {
+    Ok(Value::object([("status", Value::from("up"))]))
+}
+
+/// GET /v1/me: the authenticated caller.
+fn whoami(c: &mut Call) -> Result<Value, Fail> {
+    let p = c
+        .principal
+        .as_ref()
+        .ok_or_else(|| Fail::new("auth.missing", ""))?;
+    let scopes = p.scopes.iter().map(|s| Value::from(s.as_str())).collect();
+    Ok(Value::object([
+        ("sub", Value::from(p.subject.as_str())),
+        ("scopes", Value::Array(scopes)),
+        ("unit", Value::from("rust")),
+    ]))
+}
+{{- if .Matcho}}
+
+/// GET /: fills app/views/home.matcho.
+fn home(_: &mut Call) -> Result<Value, Fail> {
+    Ok(Value::object([("title", Value::from("{{.Name}}"))]))
+}
+{{- end}}

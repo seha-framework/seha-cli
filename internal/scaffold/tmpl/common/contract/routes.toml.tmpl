@@ -1,0 +1,95 @@
+# Route declarations.
+# A route missing from this file does not exist. `access` is required and has no default.
+
+[[route]]
+id            = "system.health"
+method        = "GET"
+path          = "/v1/health"
+access        = "public"
+public_reason = "Availability probe for the orchestrator; returns no application data."
+output        = "schemas/system.health.out.json"
+rate          = "60/min/ip"
+handler       = "system.health"
+{{- if .Matcho}}
+
+# ── Pages (matcho views in app/views/) ─────────
+
+[[route]]
+id            = "home.show"
+method        = "GET"
+path          = "/"
+access        = "public"
+public_reason = "Home page; shows no account data."
+output        = "schemas/home.show.out.json"
+view          = "home"
+{{- end}}
+
+# ── Authentication ─────────────────────────────
+
+[[route]]
+id            = "auth.login"
+method        = "POST"
+path          = "/v1/auth/login"
+access        = "public"
+public_reason = "Sign-in: the only entry point by credentials; rate limited per IP and per account."
+input         = "schemas/auth.login.in.json"
+output        = "schemas/auth.tokens.out.json"
+status        = 200
+
+[[route]]
+id            = "auth.refresh"
+method        = "POST"
+path          = "/v1/auth/refresh"
+access        = "public"
+public_reason = "Renewal by refresh token, checked by the handler (rotation, families)."
+input         = "schemas/auth.refresh.in.json"
+output        = "schemas/auth.tokens.out.json"
+status        = 200
+rate          = "30/min/ip"
+
+[[route]]
+id     = "auth.logout"
+method = "POST"
+path   = "/v1/auth/logout"
+access = "session"
+input  = "schemas/auth.logout.in.json"
+output = "schemas/auth.revoked.out.json"
+status = 200
+
+[[route]]
+id     = "auth.logout_all"
+method = "POST"
+path   = "/v1/auth/logout-all"
+access = "session"
+input  = "schemas/auth.empty.in.json"
+output = "schemas/auth.revoked.out.json"
+status = 200
+{{- if .Signup}}
+
+[[route]]
+id            = "auth.register"
+method        = "POST"
+path          = "/v1/auth/register"
+access        = "public"
+public_reason = "Self-service sign-up, enabled when the project was created; same response whether the address is free or taken."
+input         = "schemas/auth.register.in.json"
+output        = "schemas/auth.accepted.out.json"
+status        = 202
+rate          = "5/min/ip"
+{{- end}}
+{{- if .Unit}}
+
+# ── Unit "app" ({{.Lang}}) ────────────────────
+{{- end}}
+{{- if or .Unit .Native}}
+
+[[route]]
+id     = "app.whoami"
+method = "GET"
+path   = "/v1/me"
+access = "session"
+output = "schemas/app.whoami.out.json"
+{{- if .Unit}}
+unit   = "app"
+{{- end}}
+{{- end}}

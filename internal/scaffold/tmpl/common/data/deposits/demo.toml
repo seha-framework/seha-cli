@@ -1,0 +1,7 @@
+# Demonstration data. Refused in production.
+reference = false
+depends   = ["reference"]
+
+[[produce]]
+ore   = "account"
+count = 25

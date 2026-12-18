@@ -1,0 +1,79 @@
+# {{.Name}}
+
+SEHA project · spec {{.SpecVersion}} · backend `{{.Lang}}` · database `{{.DB}}` · interface `{{.UI}}`
+
+*[Français plus bas](#français)*
+
+| Folder       | Role                                                          |
+|--------------|---------------------------------------------------------------|
+| `contract/`  | routes and schemas: the source of truth of the API            |
+| `app/`       | application code                                              |
+| `data/`      | `strata/` migrations · `deposits/` seeders · `ore/` factories |
+| `config/`    | configuration per environment, encrypted secrets              |
+| `tests/`     | `unit/` · `contract/` · `security/`                           |
+| `var/`       | local runtime state, never committed                          |
+
+## Commands
+
+    ./lode run              local server
+{{- if eq .Lang "rust"}}
+    ./lode routes           routes and their access level
+    ./lode contract:check   checks config and contract
+    ./lode keys:rotate      new signing key
+
+The Rust core keeps accounts and sessions in memory: no migrations yet.
+{{- else}}
+    ./lode strata:lay       apply migrations
+    ./lode strata:core      migration status
+    ./lode deposit          run seeders
+    ./lode cut handler X    generate a handler
+    ./lode assay            security audit
+{{- end}}
+
+## Environment variables
+
+| Variable         | Content                                                      |
+|------------------|--------------------------------------------------------------|
+| `SEHA_ENV`       | `local` · `test` · `prod`                                    |
+| `SEHA_DB_URL`    | database connection URL (never in a committed file)          |
+| `SEHA_VAULT_KEY` | decryption key of `config/vault.sealed`                      |
+
+---
+
+## Français
+
+Projet SEHA · spec {{.SpecVersion}} · backend `{{.Lang}}` · base `{{.DB}}` · interface `{{.UI}}`
+
+| Dossier      | Rôle                                                          |
+|--------------|---------------------------------------------------------------|
+| `contract/`  | routes et schémas : source de vérité de l'API                 |
+| `app/`       | code métier                                                   |
+| `data/`      | `strata/` migrations · `deposits/` seeders · `ore/` factories |
+| `config/`    | configuration par environnement, secrets chiffrés             |
+| `tests/`     | `unit/` · `contract/` · `security/`                           |
+| `var/`       | état d'exécution local, hors dépôt                            |
+
+### Commandes
+
+    ./lode run              serveur local
+{{- if eq .Lang "rust"}}
+    ./lode routes           routes et niveau d'accès
+    ./lode contract:check   vérifie config et contrat
+    ./lode keys:rotate      nouvelle clé de signature
+
+Le noyau Rust garde comptes et sessions en mémoire : pas encore de migrations.
+{{- else}}
+    ./lode strata:lay       appliquer les migrations
+    ./lode strata:core      état des migrations
+    ./lode deposit          exécuter les seeders
+    ./lode cut handler X    générer un handler
+    ./lode assay            audit de sécurité
+{{- end}}
+
+### Variables d'environnement
+
+| Variable         | Contenu                                                      |
+|------------------|--------------------------------------------------------------|
+| `SEHA_ENV`       | `local` · `test` · `prod`                                    |
+| `SEHA_DB_URL`    | URL de connexion à la base (jamais dans un fichier versionné) |
+| `SEHA_VAULT_KEY` | clé de déchiffrement de `config/vault.sealed`                |

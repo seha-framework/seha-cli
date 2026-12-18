@@ -1,0 +1,12 @@
+module {{.Module}}
+
+go 1.26
+
+tool github.com/seha-framework/seha-core-go/cmd/lode
+
+require github.com/seha-framework/seha-core-go v0.1.0
+{{- if .CoreLocal}}
+
+// Development: local core. Remove once the core is published.
+replace github.com/seha-framework/seha-core-go => {{.CoreLocal}}
+{{- end}}

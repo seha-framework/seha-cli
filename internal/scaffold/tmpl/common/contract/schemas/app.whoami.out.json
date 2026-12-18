@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "app.whoami.out",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sub", "scopes", "unit"],
+  "properties": {
+    "sub":    { "type": "string", "maxLength": 64 },
+    "scopes": { "type": "array", "maxItems": 64, "items": { "type": "string", "maxLength": 64 } },
+    "unit":   { "type": "string", "maxLength": 16 }
+  }
+}

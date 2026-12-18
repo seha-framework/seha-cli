@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "auth.tokens.out",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["access_token", "token_type", "expires_in"],
+  "properties": {
+    "access_token":  { "type": "string", "maxLength": 4096, "x-seha-secret": true },
+    "token_type":    { "type": "string", "enum": ["Bearer"] },
+    "expires_in":    { "type": "integer", "minimum": 1, "maximum": 3600 },
+    "csrf_token":    { "type": "string", "maxLength": 128, "x-seha-secret": true },
+    "refresh_token": { "type": "string", "maxLength": 64, "x-seha-secret": true }
+  }
+}

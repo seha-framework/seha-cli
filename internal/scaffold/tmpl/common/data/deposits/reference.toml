@@ -1,0 +1,4 @@
+# Reference data (countries, roles…). Only deposits with `reference = true`
+# are allowed in production.
+reference = true
+depends   = []

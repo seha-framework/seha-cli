@@ -1,0 +1,40 @@
+package handlers_test
+
+import (
+	"net/http"
+	"testing"
+
+	"{{.Module}}/app/handlers"
+
+	"github.com/seha-framework/seha-core-go/data"
+	"github.com/seha-framework/seha-core-go/kernel"
+	"github.com/seha-framework/seha-core-go/sehatest"
+)
+
+// start runs the project in the test environment: temporary copy, in-memory database, strata laid.
+func start(t *testing.T) *sehatest.App {
+	return sehatest.Start(t, sehatest.Options{
+		Root:     "../..",
+		Deposits: []string{"reference"},
+		Register: func(k *kernel.Kernel, _ *data.DB) { handlers.Register(k) },
+	})
+}
+
+func TestHealth(t *testing.T) {
+	app := start(t)
+	var out struct{ Status string }
+	app.Do("GET", "/v1/health", "", nil).Want(http.StatusOK).Into(&out)
+	if out.Status != "up" {
+		t.Fatalf("status %q", out.Status)
+	}
+}
+
+func TestLogin(t *testing.T) {
+	app := start(t)
+	app.Account("ana@example.org")
+	if app.Login("ana@example.org") == "" {
+		t.Fatal("no access token")
+	}
+	app.Do("POST", "/v1/auth/login", "", map[string]any{"email": "ana@example.org", "password": "not-the-example-password", "transport": "body"}).
+		WantError(http.StatusUnauthorized, "auth.invalid")
+}

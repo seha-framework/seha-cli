@@ -1,0 +1,8 @@
+package handlers
+
+import "github.com/seha-framework/seha-core-go/kernel"
+
+// Home fills app/views/home.matcho (route home.show).
+func Home(*kernel.Call) (any, error) {
+	return map[string]string{"title": "{{.Name}}"}, nil
+}

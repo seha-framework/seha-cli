@@ -1,0 +1,18 @@
+// Package handlers holds the handlers declared in contract/routes.toml.
+package handlers
+
+import "github.com/seha-framework/seha-core-go/kernel"
+
+// Register binds every handler to the id declared in the contract.
+// A route without a handler, or a handler without a route, prevents start-up.
+func Register(k *kernel.Kernel) {
+	k.Handle("system.health", Health)
+{{- if .Matcho}}
+	k.Handle("home.show", Home)
+{{- end}}
+}
+
+// Health answers the availability probe (public route system.health).
+func Health(*kernel.Call) (any, error) {
+	return map[string]string{"status": "up"}, nil
+}

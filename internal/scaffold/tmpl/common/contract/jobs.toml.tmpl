@@ -1,0 +1,10 @@
+# Background jobs, run by ./lode haul. The input is validated against its
+# schema when the job is sent.
+#
+# [[job]]
+# name     = "mail.welcome"
+# input    = "jobs/mail.welcome.json"   # JSON Schema in contract/
+# queue    = "default"
+# timeout  = "1m"
+# attempts = 3
+# backoff  = "10s"                      # doubled after each failed attempt

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local SEHA CLI for this Python project.
+set -eu
+cd -- "$(dirname -- "$0")"
+PYTHONPATH="vendor${PYTHONPATH:+:$PYTHONPATH}" exec "${PYTHON:-python3}" -m seha.lode "$@"

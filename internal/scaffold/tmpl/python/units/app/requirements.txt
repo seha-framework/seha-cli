@@ -1,0 +1,3 @@
+# Dependencies of the Python unit, installed into units/app/vendor:
+#   python3 -m pip install --target vendor -r requirements.txt
+# The SEHA core (package "seha") is placed in vendor/ by seha new.

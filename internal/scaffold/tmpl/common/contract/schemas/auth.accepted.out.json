@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "auth.accepted.out",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["accepted"],
+  "properties": { "accepted": { "type": "boolean" } }
+}
